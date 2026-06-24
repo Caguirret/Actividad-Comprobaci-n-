@@ -69,10 +69,11 @@ namespace InstitutoApp.Repository
         {
             try
             {
-                var matricula = await ObtenerPorIdAsync(id);
-                if (matricula == null) 
+                var matricula = await _context.Matriculas
+                    .Where(m => m.Id == id && m.Estado == true)
+                    .SingleOrDefaultAsync();
+                if (matricula == null)
                     return false;
-
                 matricula.Estado = false;
                 _context.Matriculas.Update(matricula);
                 await _context.SaveChangesAsync();
@@ -80,7 +81,6 @@ namespace InstitutoApp.Repository
             }
             catch (Exception)
             {
-
                 throw;
             }
         }

@@ -72,5 +72,21 @@ namespace InstitutoApp.Api.Controllers
                 return StatusCode(500, "Error al registrar la matrícula");
             }
         }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> EliminarAsync(int id)
+        {
+            try
+            {
+                if (id <= 0) return BadRequest("Id inválido");
+                var result = await _service.EliminarAsync(id);
+                return result.Success ? Ok(result) : BadRequest(result);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Error al eliminar la matrícula");
+            }
+        }
+
     }
 }

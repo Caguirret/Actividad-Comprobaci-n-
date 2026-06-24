@@ -60,8 +60,11 @@ namespace InstitutoApp.Repository
         {
             try
             {
-                var estudiante = await ObtenerPorIdAsync(id);
-                if (estudiante != null)
+                var estudiante = await _context.Estudiantes
+                    .Where(e => e.Id == id && e.Estado == true)
+                    .SingleOrDefaultAsync();
+
+                if (estudiante == null)
                     return false;
 
                 estudiante.Estado = false;
@@ -71,7 +74,6 @@ namespace InstitutoApp.Repository
             }
             catch (Exception)
             {
-
                 throw;
             }
         }

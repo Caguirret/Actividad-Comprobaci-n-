@@ -62,14 +62,17 @@ namespace InstitutoApp.Repository
         {
             try
             {
-                var curso = await ObtenerPorIdAsync(id);
-                if (curso == null) return false;
+                var curso = await _context.Cursos
+                    .Where(c => c.Id == id && c.Estado == true)
+                    .SingleOrDefaultAsync();
+
+                if (curso == null)
+                    return false;
 
                 curso.Estado = false;
                 _context.Cursos.Update(curso);
                 await _context.SaveChangesAsync();
                 return true;
-
             }
             catch (Exception)
             {

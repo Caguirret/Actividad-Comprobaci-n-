@@ -104,5 +104,19 @@ namespace InstitutoApp.Services
                 Success = true
             };
         }
+
+        public async Task<Response<bool>> EliminarAsync(int id)
+        {
+            var eliminado = await _matriculaRepo.EliminarAsync(id);
+            return new Response<bool>
+            {
+                Data = eliminado,
+                Message = eliminado
+                    ? "Matrícula eliminada exitosamente"
+                    : "No se pudo eliminar la matrícula",
+                Success = eliminado
+            };
+        }
+
     }
 }
