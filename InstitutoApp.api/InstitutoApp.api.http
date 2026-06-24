@@ -1,0 +1,6 @@
+@InstitutoApp.api_HostAddress = http://localhost:5230
+
+GET {{InstitutoApp.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
